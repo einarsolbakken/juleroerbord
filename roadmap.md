@@ -11,3 +11,4 @@
 - [x] Christmas Mallow-fonten i programtitlane, mykje mindre
 - [x] Fiks mobilproblemet med programteksten (skjermbilde 13.04.54)
 - [x] Ny vors-tekst: finstasen/drikkemusklene + PS om egen drikke og slips
+- [x] Fjern «Morgen»-tida på «Hjemme hos deg selv»-kortet

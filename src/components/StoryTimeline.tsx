@@ -342,8 +342,8 @@ const StoryTimeline = ({ events }: { events: StoryEvent[] }) => {
                   }}
                   aria-hidden={i !== active}
                 >
-                  <div className="text-primary font-regatta-body font-bold text-2xl sm:text-3xl">{e.time}</div>
-                  <h3 className="font-regatta-title font-bold text-sm sm:text-xl md:text-2xl text-foreground !leading-[4] mt-2 sm:mt-4 break-words hyphens-auto">{titleWithDigits(e.title)}</h3>
+                  {e.time && <div className="text-primary font-regatta-body font-bold text-2xl sm:text-3xl">{e.time}</div>}
+                  <h3 className={`font-regatta-title font-bold text-sm sm:text-xl md:text-2xl text-foreground !leading-[4] break-words hyphens-auto ${e.time ? "mt-2 sm:mt-4" : ""}`}>{titleWithDigits(e.title)}</h3>
                   <p className="text-muted-foreground font-regatta-body text-base sm:text-xl mt-3 sm:mt-4">{e.description}</p>
                   <div className="w-12 h-px bg-primary/60 my-4 sm:my-5" />
                   <p className="text-foreground/90 font-regatta-body text-base sm:text-xl leading-snug max-w-xl whitespace-pre-line">{e.backInfo}</p>
