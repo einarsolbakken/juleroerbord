@@ -25,7 +25,7 @@ interface ProtectedContentProps {
 const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
   const viewportHeight = useStableViewportHeight();
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
-  const [isMuted, setIsMuted] = useState(true);
+  const [isMuted, setIsMuted] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -34,9 +34,19 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
     const v = videoRef.current;
     if (!v) return;
 
-    // Keep autoplay muted; only the sound button may enable audio.
-    v.muted = true;
-    const startVideo = () => { void v.play().catch(() => {}); };
+    // Sound on by default: the click that opened the gate counts as a user
+    // gesture, so unmuting here normally works. If the browser still refuses
+    // audible autoplay, fall back to muted so the video keeps playing.
+    v.muted = false;
+    v.volume = 1;
+
+    const startVideo = () => {
+      v.play().catch(() => {
+        v.muted = true;
+        setIsMuted(true);
+        void v.play().catch(() => {});
+      });
+    };
     const observer = new IntersectionObserver(([entry]) => {
       if (entry?.isIntersecting && !document.hidden) startVideo();
       else v.pause();
