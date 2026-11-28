@@ -8,3 +8,5 @@
 - [x] Gjør videostarten raskere og verifiser avspilling etter innlogging
 - [x] Erstatt 🚣-emojiene i regattabana med cursor.png-ikonet, utan at båtane blir klippa eller klemma
 - [x] Gjer båtane mekje synlege (større, glød, høgare kontrast) på telefon og PC
+- [x] Christmas Mallow-fonten i programtitlane, mykje mindre
+- [x] Fiks mobilproblemet med programteksten (skjermbilde 13.04.54)

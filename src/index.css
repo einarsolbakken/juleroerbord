@@ -28,6 +28,23 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Bebas+Neue&family=Mountains+of+Christmas:wght@400;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap');
 
+/* Christmas Mallow by Yoga Letter — free for personal use */
+@font-face {
+  font-family: 'Christmas Mallow';
+  src: url('/fonts/christmas-mallow.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Christmas Mallow';
+  src: url('/fonts/christmas-mallow-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --background: 150 30% 6%;
@@ -73,6 +90,7 @@
     --font-display: 'Playfair Display', serif;
     --font-body: 'Inter', sans-serif;
     --font-regatta: 'Bebas Neue', sans-serif;
+    --font-mallow: 'Christmas Mallow', cursive;
 
     --sidebar-background: 150 25% 8%;
     --sidebar-foreground: 45 30% 94%;
@@ -144,7 +162,8 @@
   }
 
   .font-regatta-title {
-    font-family: 'Mountains of Christmas', cursive;
+    font-family: var(--font-mallow);
+    letter-spacing: 0.02em;
   }
 
   .font-regatta-body {

@@ -31,6 +31,18 @@ const snapPx = (v: number) => {
   return Math.round(v * dpr) / dpr;
 };
 
+// Christmas Mallow has no digits — render them in the regatta face so they look deliberate.
+const titleWithDigits = (title: string) =>
+  title.split(/(\d+)/).map((part, i) =>
+    /^\d+$/.test(part) ? (
+      <span key={i} className="font-regatta text-[1.15em] tracking-normal">
+        {part}
+      </span>
+    ) : (
+      part
+    )
+  );
+
 const StoryTimeline = ({ events }: { events: StoryEvent[] }) => {
   const viewportHeight = useStableViewportHeight();
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -319,7 +331,7 @@ const StoryTimeline = ({ events }: { events: StoryEvent[] }) => {
 
           {/* Cards */}
           <div className="relative flex-1 flex flex-col justify-center pb-24 sm:pb-32">
-            <div className="relative h-80 sm:h-96">
+            <div className="relative h-full">
               {events.map((e, i) => (
                 <div
                   key={i}
@@ -331,10 +343,10 @@ const StoryTimeline = ({ events }: { events: StoryEvent[] }) => {
                   aria-hidden={i !== active}
                 >
                   <div className="text-primary font-regatta font-bold text-2xl sm:text-3xl">{e.time}</div>
-                  <h3 className="font-regatta-title font-bold text-4xl sm:text-7xl md:text-8xl text-foreground leading-tight mt-1 break-words">{e.title}</h3>
-                  <p className="text-muted-foreground font-regatta-body text-lg sm:text-2xl mt-3">{e.description}</p>
-                  <div className="w-12 h-px bg-primary/60 my-5" />
-                  <p className="text-foreground/90 font-regatta-body text-xl sm:text-3xl leading-snug max-w-xl whitespace-pre-line">{e.backInfo}</p>
+                  <h3 className="font-regatta-title font-bold text-sm sm:text-xl md:text-2xl text-foreground !leading-[4] mt-2 sm:mt-4 break-words hyphens-auto">{titleWithDigits(e.title)}</h3>
+                  <p className="text-muted-foreground font-regatta-body text-base sm:text-xl mt-3 sm:mt-4">{e.description}</p>
+                  <div className="w-12 h-px bg-primary/60 my-4 sm:my-5" />
+                  <p className="text-foreground/90 font-regatta-body text-base sm:text-xl leading-snug max-w-xl whitespace-pre-line">{e.backInfo}</p>
                 </div>
               ))}
             </div>
