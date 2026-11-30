@@ -14,3 +14,4 @@
 - [x] Fjern «Morgen»-tida på «Hjemme hos deg selv»-kortet
 - [x] «Treningsøkt» → «Trening» og «NSR» → «Kongen»
 - [x] Ny vors-tekst med klikkbar slipsknute-lenke til YouTube
+- [x] Trening-tekst: TBD (Kongen eller NSR); vors tidspunkt 18:00

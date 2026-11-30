@@ -129,9 +129,9 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
 
   const timelineEvents = [
     { time: "", title: "Hjemme hos deg selv", description: "Der det hele starter", icon: "🏠", backInfo: "Spis en god frokost, drikk vann og pakk det viktigste du trenger for første del av dagen:\n\n- Rodrakt av typen norges\n- Badebukse\n- Håndkle x 2" },
-    { time: "10:45", title: "Trening", description: "6 x 4min på the machine designed in hell 👺", icon: "🍾", backInfo: "Vi møtes på Kongen og sikter på start litt over 11. LFG" },
+    { time: "10:45", title: "Trening", description: "6 x 4min på the machine designed in hell 👺", icon: "🍾", backInfo: "Vi møtes på TBD (Kongen eller NSR) og sikter på start litt over 11. LFG" },
     { time: "13:15", title: "Badstue", description: "Trosten - Sukkerbiten", icon: "🍾", backInfo: "Transport fra roklubben til badstue 🧖 Husk badebukse, håndkle og evt noe om du er tørst 🚰" },
-    { time: "18:15", title: "Vors", description: "Krebs gate 14", icon: "🍾", backInfo: (
+    { time: "18:00", title: "Vors", description: "Krebs gate 14", icon: "🍾", backInfo: (
       <>
         Vi møtes selvfølgelig til vorssprell med mye ljuging, sang og alkohol. Ta på finstasen og drikkemusklene. Usikker på årets slipsknute?{" "}
         <a
