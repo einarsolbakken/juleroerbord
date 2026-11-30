@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { LogOut, Gift, HelpCircle, Image, ChevronDown, X, Volume2, VolumeX, ChevronDownCircle, ExternalLink } from "lucide-react";
 import Snowfall from "./Snowfall";
 import StoryTimeline from "./StoryTimeline";
+import Collapse, { COLLAPSE_MS } from "./Collapse";
 import { useStableViewportHeight } from "@/hooks/use-stable-viewport-height";
 import archive1 from "@/assets/archive-photo.jpeg";
 import archive2 from "@/assets/archive-1.jpg";
@@ -25,6 +26,8 @@ interface ProtectedContentProps {
 const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
   const viewportHeight = useStableViewportHeight();
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
+  // Cards stay mounted while they collapse so the closing animation can play.
+  const [mountedCards, setMountedCards] = useState<string[]>([]);
   const [isMuted, setIsMuted] = useState(false);
   const [isVideoReady, setIsVideoReady] = useState(false);
   const [lightboxImage, setLightboxImage] = useState<string | null>(null);
@@ -65,6 +68,21 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
     };
   }, []);
 
+  // Keep the last opened card in the DOM until its collapse animation is over.
+  useEffect(() => {
+    if (expandedCard) {
+      setMountedCards((prev) =>
+        prev.includes(expandedCard) ? prev : [...prev, expandedCard]
+      );
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      setMountedCards((prev) => prev.filter((id) => id === expandedCard));
+    }, COLLAPSE_MS);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [expandedCard]);
+
   useEffect(() => {
     if (!expandedCard) return;
 
@@ -73,7 +91,7 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
         behavior: "smooth",
         block: "start",
       });
-    }, 550);
+    }, COLLAPSE_MS);
 
     return () => window.clearTimeout(timeoutId);
   }, [expandedCard]);
@@ -289,7 +307,7 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
                 key={feature.id}
                 id={`feature-${feature.id}`}
                 onClick={() => setExpandedCard(expandedCard === feature.id ? null : feature.id)}
-                className={`glass-card scroll-mt-4 rounded-xl sm:rounded-2xl p-5 sm:p-8 opacity-0 animate-fade-in cursor-pointer transition-colors duration-500 group
+                className={`glass-card scroll-mt-4 rounded-xl sm:rounded-2xl p-5 sm:p-8 opacity-0 animate-fade-in cursor-pointer transition-colors duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] group
                   ${expandedCard === feature.id 
                     ? 'sm:col-span-2 border-primary/50 bg-primary/5' 
                     : 'hover:border-primary/40'
@@ -310,7 +328,7 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
                       </p>
                     </div>
                   </div>
-                  <div className={`transition-transform duration-300 flex-shrink-0 ${expandedCard === feature.id ? 'rotate-180' : ''}`}>
+                  <div className={`transition-transform duration-500 ease-[cubic-bezier(0.65,0,0.35,1)] flex-shrink-0 ${expandedCard === feature.id ? 'rotate-180' : ''}`}>
                     {expandedCard === feature.id ? (
                       <X className="w-4 h-4 sm:w-5 sm:h-5 text-muted-foreground" />
                     ) : (
@@ -320,9 +338,8 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
                 </div>
                 
                 {/* Expanded content */}
-                <div className={`overflow-hidden transition-opacity duration-500 ${
-                  expandedCard === feature.id ? 'opacity-100 mt-4 sm:mt-8' : 'hidden opacity-0'
-                }`}>
+                <Collapse open={expandedCard === feature.id}>
+                  <div className="pt-4 sm:pt-8">
                   {feature.id === "faq" && (
                     <div className="space-y-3 sm:space-y-4">
                       {faqItems.map((item, i) => (
@@ -346,7 +363,7 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
                     </div>
                   )}
                   
-                  {feature.id === "arkiv" && expandedCard === "arkiv" && (
+                  {feature.id === "arkiv" && mountedCards.includes("arkiv") && (
                     <div>
                       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2 sm:gap-3">
                         {archiveImages.map((imgSrc, i) => (
@@ -370,7 +387,8 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
                       </div>
                     </div>
                   )}
-                </div>
+                  </div>
+                </Collapse>
               </div>
             ))}
           </div>
