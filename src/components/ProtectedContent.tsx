@@ -108,7 +108,7 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
     },
     { 
       q: "Hva om jeg har en eller annen allergi (som ikke sitter i huet..)?", 
-      a: "Det er selvfølgelig tatt hensyn til allergier for de det måtte gjelde." 
+      a: "Det er selvfølgelig tatt hensyn til allergier. Ingen tarmtotter skal skades denne kvelden." 
     },
     { 
       q: "Når er det greit å dra hjem?",
