@@ -131,7 +131,21 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
     { time: "", title: "Hjemme hos deg selv", description: "Der det hele starter", icon: "🏠", backInfo: "Spis en god frokost, drikk vann og pakk det viktigste du trenger for første del av dagen:\n\n- Rodrakt av typen norges\n- Badebukse\n- Håndkle x 2" },
     { time: "10:45", title: "Trening", description: "6 x 4min på the machine designed in hell 👺", icon: "🍾", backInfo: "Vi møtes på Kongen og sikter på start litt over 11. LFG" },
     { time: "13:15", title: "Badstue", description: "Trosten - Sukkerbiten", icon: "🍾", backInfo: "Transport fra roklubben til badstue 🧖 Husk badebukse, håndkle og evt noe om du er tørst 🚰" },
-    { time: "18:15", title: "Vors", description: "Krebs gate 14", icon: "🍾", backInfo: "Vi møtes selvfølgelig til vorssprell med mye ljuging, sang og alkohol. Ta på finstasen og drikkemusklene. 👔💪\n\nPS: IKKE ta med egen drikke og IKKE ta med slips." },
+    { time: "18:15", title: "Vors", description: "Krebs gate 14", icon: "🍾", backInfo: (
+      <>
+        Vi møtes selvfølgelig til vorssprell med mye ljuging, sang og alkohol. Ta på finstasen og drikkemusklene. Usikker på årets slipsknute?{" "}
+        <a
+          href="https://www.youtube.com/watch?v=HXJx8j7JpKY"
+          target="_blank"
+          rel="noreferrer"
+          className="text-primary underline underline-offset-4 decoration-primary/60 hover:decoration-primary"
+        >
+          Klikk her
+        </a>{" "}
+        👔💪
+        {"\n\nPS: IKKE ta med egen drikke"}
+      </>
+    ) },
     { time: "20:00", title: "Maxitaxi", description: "Transport til middag", icon: "🍾", backInfo: "Stappa taxi mot byen" },
     { time: "20:30", title: "Middag", description: "Stortorvet Gjæstegiveri", icon: "🐑", backInfo: "Vi vender tilbake til legendariske Stortorvet Gjæstegiveri. Bottomless pinnekjøtt på menyen." },
     { time: "00:00", title: "BA3", description: "Final destination", icon: "🎆", backInfo: "Kvelden avsluttes selvfølgelig på BA3. Vi drar hjem når lysene skrus på." },

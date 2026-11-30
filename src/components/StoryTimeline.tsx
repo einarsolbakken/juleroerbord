@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { getStoryProgress } from "@/lib/story-progress";
 import { useStableViewportHeight } from "@/hooks/use-stable-viewport-height";
 
@@ -6,7 +6,7 @@ export interface StoryEvent {
   time: string;
   title: string;
   description: string;
-  backInfo: string;
+  backInfo: ReactNode;
 }
 
 const DOT_PITCH = 20; // px vertical spacing between buoys (matches .buoy-line)
