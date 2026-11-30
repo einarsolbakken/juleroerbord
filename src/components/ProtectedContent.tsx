@@ -43,11 +43,31 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
     v.muted = false;
     v.volume = 1;
 
+    // Chrome blocks audible autoplay without a fresh gesture (e.g. after a
+    // reload with saved access). Turn sound on at the first tap/click/key.
+    let waitingForGesture = false;
+    const unmuteOnGesture = (ev: Event) => {
+      if ((ev.target as Element | null)?.closest?.("[data-mute-toggle]")) return;
+      removeGesture();
+      v.muted = false;
+      v.volume = 1;
+      setIsMuted(false);
+      void v.play().catch(() => {});
+    };
+    const gestureEvents = ["pointerdown", "touchend", "keydown"] as const;
+    const removeGesture = () => {
+      waitingForGesture = false;
+      gestureEvents.forEach((e) => window.removeEventListener(e, unmuteOnGesture, true));
+    };
     const startVideo = () => {
       v.play().catch(() => {
         v.muted = true;
         setIsMuted(true);
         void v.play().catch(() => {});
+        if (!waitingForGesture) {
+          waitingForGesture = true;
+          gestureEvents.forEach((e) => window.addEventListener(e, unmuteOnGesture, true));
+        }
       });
     };
     const observer = new IntersectionObserver(([entry]) => {
@@ -63,6 +83,7 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
     startVideo();
     return () => {
       observer.disconnect();
+      removeGesture();
       document.removeEventListener("visibilitychange", onVisibility);
       v.pause();
     };
@@ -250,6 +271,7 @@ const ProtectedContent = ({ onLogout }: ProtectedContentProps) => {
           variant="ghost"
           size="icon"
           onClick={toggleMute}
+          data-mute-toggle
           className="absolute bottom-20 sm:bottom-24 right-4 sm:right-8 z-20 p-3 sm:p-4 rounded-full bg-white/15 border border-white/20 text-white hover:bg-white/20 transition-colors duration-300"
           aria-label={isMuted ? "Slå på lyd" : "Slå av lyd"}
         >
